@@ -2,6 +2,6 @@
 
 Free static site for newcomers relocating to North Port or Venice, Florida.
 
-Live: https://tolmondh.github.io/np-venice-move/
+Live: https://npvenicemove.com/
 
-Hosted on GitHub Pages. Base path: `/np-venice-move/`.
+Hosted on GitHub Pages at the custom domain root (`npvenicemove.com`).
