@@ -334,3 +334,16 @@ code {
 }
 .net-hero__amount.is-negative { color: #8a1f1f; }
 .net-hero__note { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+/* Guide header stills from local video */
+.guide-hero {
+  margin: 0.25rem 0 1.25rem;
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+.guide-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.65rem;
+}
