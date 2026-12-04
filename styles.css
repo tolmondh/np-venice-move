@@ -347,3 +347,9 @@ code {
   height: auto;
   border-radius: 0.65rem;
 }
+
+.guide-hero figcaption {
+  margin: 0.45rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
