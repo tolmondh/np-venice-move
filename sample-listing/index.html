@@ -103,6 +103,84 @@
       font-size: 0.92rem;
       line-height: 1.45;
     }
+
+    /* What you get */
+    .pkg-section {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 3px solid var(--line);
+    }
+    .pkg-section h2 { margin-top: 0; }
+    .pkg-section h3 { font-size: 1.05rem; margin: 1.1rem 0 0.25rem; }
+    .pkg-graphics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin: 0.75rem 0 1.5rem;
+    }
+    .pkg-graphics figure { margin: 0; }
+    .pkg-graphics img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      border: 1px solid var(--line);
+    }
+    .pkg-reel {
+      margin: 0.75rem 0 1.5rem;
+      text-align: center;
+    }
+    .pkg-reel video {
+      display: block;
+      width: 100%;
+      max-width: 20rem;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 0.75rem;
+      background: #000;
+      border: 1px solid var(--line);
+    }
+    .pkg-reel p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.5rem 0 0;
+    }
+    .pkg-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 0.5rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+    .pkg-table th,
+    .pkg-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .pkg-table thead th {
+      background: var(--soft);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pkg-table tbody tr:last-child th,
+    .pkg-table tbody tr:last-child td { border-bottom: 0; }
+    .pkg-table .price {
+      font-weight: 800;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .pkg-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0.25rem 0 1.25rem;
+    }
+    @media (max-width: 30rem) {
+      .pkg-table th, .pkg-table td { padding: 0.55rem 0.5rem; font-size: 0.88rem; }
+    }
   </style>
 </head>
 <body>
@@ -172,6 +250,61 @@
       <p>Outdoor living is the focus of recent updates. A pool was added in 2023, and a screened enclosure was added in 2024, along with a patio. The lanai looks over the pool and offers a shaded place to swim or sit, with potted plants along the screen, paver decking around the pool, and a view of the backyard. Inside, a vaulted living room looks out to the pool through sliding doors. The kitchen has white cabinets and stainless-steel appliances. The primary bedroom is also shown.</p>
       <p>The home is in Flood Zone X. That note is for general information only. Anyone reviewing a real listing should confirm flood-zone status on official maps and discuss coverage with an insurance agent.</p>
       <p>This is a sample listing and is not for sale. No asking price is shown. It was prepared to show the style of a listing description, social posts, a short reel, and a one-page property website.</p>
+
+      <section class="pkg-section" id="what-you-get" aria-labelledby="what-you-get-title">
+        <h2 id="what-you-get-title">What you get</h2>
+        <p>This page is the sample <strong>one-page property website</strong>. Below are the sample <strong>social graphics</strong> and the sample <strong>short reel</strong>, so you can see everything in the package.</p>
+
+        <h3>Social graphics (4 samples)</h3>
+        <div class="pkg-graphics">
+          <figure>
+            <img src="media/graphic-01-facts.jpg" width="1080" height="1080" loading="lazy" alt="Sample social graphic: 3 bed, 2 bath, North Port, FL, 1,489 sq ft, with the EXIT King Realty logo">
+          </figure>
+          <figure>
+            <img src="media/graphic-02-pool.jpg" width="1080" height="1080" loading="lazy" alt="Sample social graphic: pool added 2023, screened enclosure added 2024, with the EXIT King Realty logo">
+          </figure>
+          <figure>
+            <img src="media/graphic-03-built.jpg" width="1080" height="1080" loading="lazy" alt="Sample social graphic: built 2005, Flood Zone X, North Port, FL, with the EXIT King Realty logo">
+          </figure>
+          <figure>
+            <img src="media/graphic-04-interiors.jpg" width="1080" height="1080" loading="lazy" alt="Sample social graphic with interior photos, marked sample listing, not for sale, with the EXIT King Realty logo">
+          </figure>
+        </div>
+
+        <h3>Short reel (24 seconds)</h3>
+        <div class="pkg-reel">
+          <video controls muted playsinline preload="metadata" poster="media/sample-reel-poster.jpg" width="1080" height="1920" aria-label="Sample listing reel, vertical, 24 seconds">
+            <source src="media/sample-reel.mp4" type="video/mp4">
+            Your browser does not support embedded video. <a href="media/sample-reel.mp4">Download the sample reel</a>.
+          </video>
+          <p>Vertical reel with original instrumental music. Tap play to watch.</p>
+        </div>
+
+        <h3>Pick a package</h3>
+        <table class="pkg-table">
+          <thead>
+            <tr><th scope="col">Package</th><th scope="col">Includes</th><th scope="col" class="price">Price</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Starter</th>
+              <td>Listing description + 3 social posts/graphics</td>
+              <td class="price">$125</td>
+            </tr>
+            <tr>
+              <th scope="row">Standard</th>
+              <td>Everything in Starter, plus a short reel</td>
+              <td class="price">$175</td>
+            </tr>
+            <tr>
+              <th scope="row">Full</th>
+              <td>Everything in Standard, plus a one-page property website</td>
+              <td class="price">$250</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="pkg-note">Usually ready within 48 hours of receiving your photos and listing details. Every piece carries the EXIT King Realty logo. You stay the listing agent and keep full control of the MLS. I do not enter listings in the MLS.</p>
+      </section>
 
       <div class="soft-box">
         <p><strong>Questions about this marketing package?</strong> Call or text Tolmond Harrison at <a href="tel:9412076517">941-207-6517</a>, or email <a href="mailto:tolmondh@hotmail.com">tolmondh@hotmail.com</a>.</p>
