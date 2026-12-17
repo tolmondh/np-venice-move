@@ -53,6 +53,21 @@
       color: var(--muted);
       padding: 0.35rem 0.15rem 0;
     }
+    .privacy-note {
+      display: block;
+      font-size: 0.74rem;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    figcaption .privacy-note { margin-top: 0.1rem; }
+    .pkg-graphics figcaption,
+    .pkg-reel .privacy-note { text-align: left; }
+    .pkg-reel .privacy-note {
+      max-width: 20rem;
+      margin: 0.5rem auto 0;
+      text-align: center;
+    }
     .facts {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -236,19 +251,19 @@
         </figure>
         <figure>
           <img src="images/02-living-room.jpg" width="1600" height="900" alt="Vaulted living room with sliding doors to the pool in North Port, Florida">
-          <figcaption>Living room, view to the pool</figcaption>
+          <figcaption>Living room, view to the pool<span class="privacy-note">Personal photos blurred for privacy.</span></figcaption>
         </figure>
         <figure>
           <img src="images/03-living-room-fan.jpg" width="1600" height="900" alt="Vaulted living room with a ceiling fan and television wall in North Port, Florida">
-          <figcaption>Living room</figcaption>
+          <figcaption>Living room<span class="privacy-note">Personal photos blurred for privacy.</span></figcaption>
         </figure>
         <figure>
           <img src="images/04-kitchen.jpg" width="1600" height="900" alt="White kitchen with stainless-steel appliances in North Port, Florida">
-          <figcaption>Kitchen</figcaption>
+          <figcaption>Kitchen<span class="privacy-note">Personal photos blurred for privacy.</span></figcaption>
         </figure>
         <figure>
           <img src="images/05-bedroom.jpg" width="1600" height="1120" alt="Primary bedroom with a four-poster bed in North Port, Florida">
-          <figcaption>Primary bedroom</figcaption>
+          <figcaption>Primary bedroom<span class="privacy-note">Personal photos blurred for privacy.</span></figcaption>
         </figure>
       </div>
 
@@ -287,6 +302,7 @@
           </figure>
           <figure>
             <img src="media/graphic-04-interiors.jpg" width="1080" height="1080" loading="lazy" alt="Sample social graphic with interior photos, marked sample listing, not for sale, with the EXIT King Realty logo">
+            <figcaption><span class="privacy-note">Personal photos blurred for privacy.</span></figcaption>
           </figure>
         </div>
 
@@ -297,6 +313,7 @@
             Your browser does not support embedded video. <a href="media/sample-reel.mp4">Download the sample reel</a>.
           </video>
           <p>Vertical reel with original instrumental music. Tap play to watch.</p>
+          <p class="privacy-note">Personal photos blurred for privacy.</p>
         </div>
 
         <h3>Pick a package</h3>
