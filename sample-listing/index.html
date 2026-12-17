@@ -129,9 +129,16 @@
     .pkg-section h3 { font-size: 1.05rem; margin: 1.1rem 0 0.25rem; }
     .pkg-graphics {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
       margin: 0.75rem 0 1.5rem;
+      max-width: 36rem;
+    }
+    .pkg-graphics a { display: block; }
+    .pkg-graphics-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.25rem 0 0.5rem;
     }
     .pkg-graphics figure { margin: 0; }
     .pkg-graphics img {
@@ -290,18 +297,19 @@
         <p>This page is the sample <strong>one-page property website</strong>. Below are the sample <strong>social graphics</strong> and the sample <strong>short reel</strong>, so you can see everything in the package.</p>
 
         <h3>Social graphics (4 samples)</h3>
+        <p class="pkg-graphics-note">Tap or click any graphic to open it full size.</p>
         <div class="pkg-graphics">
           <figure>
-            <img src="media/graphic-01-facts.jpg" width="1080" height="1080" loading="lazy" alt="Sample social graphic: 3 bed, 2 bath, North Port, FL, 1,489 sq ft, with the EXIT King Realty logo">
+            <a href="media/graphic-01-facts.png" target="_blank" rel="noopener"><img src="media/graphic-01-facts.png" width="1080" height="1080" loading="lazy" alt="Sample social graphic: 3 bed, 2 bath, North Port, FL, 1,489 sq ft, with the EXIT King Realty logo"></a>
           </figure>
           <figure>
-            <img src="media/graphic-02-pool.jpg" width="1080" height="1080" loading="lazy" alt="Sample social graphic: pool added 2023, screened enclosure added 2024, with the EXIT King Realty logo">
+            <a href="media/graphic-02-pool.png" target="_blank" rel="noopener"><img src="media/graphic-02-pool.png" width="1080" height="1080" loading="lazy" alt="Sample social graphic: pool added 2023, screened enclosure added 2024, with the EXIT King Realty logo"></a>
           </figure>
           <figure>
-            <img src="media/graphic-03-built.jpg" width="1080" height="1080" loading="lazy" alt="Sample social graphic: built 2005, Flood Zone X, North Port, FL, with the EXIT King Realty logo">
+            <a href="media/graphic-03-built.png" target="_blank" rel="noopener"><img src="media/graphic-03-built.png" width="1080" height="1080" loading="lazy" alt="Sample social graphic: built 2005, Flood Zone X, North Port, FL, with the EXIT King Realty logo"></a>
           </figure>
           <figure>
-            <img src="media/graphic-04-interiors.jpg" width="1080" height="1080" loading="lazy" alt="Sample social graphic with interior photos, marked sample listing, not for sale, with the EXIT King Realty logo">
+            <a href="media/graphic-04-interiors.png" target="_blank" rel="noopener"><img src="media/graphic-04-interiors.png" width="1080" height="1080" loading="lazy" alt="Sample social graphic with interior photos, marked sample listing, not for sale, with the EXIT King Realty logo"></a>
             <figcaption><span class="privacy-note">Personal photos blurred for privacy.</span></figcaption>
           </figure>
         </div>
