@@ -159,10 +159,8 @@
       <section class="soft-box seller-lead" id="seller-lead" aria-labelledby="seller-lead-heading">
         <h2 id="seller-lead-heading">Get my exact net sheet for my home (free, no obligation)</h2>
         <p class="seller-lead__intro">Send your details and the calculator figures shown above to Tolmond. Required fields are marked with *.</p>
-        <form class="calc-form seller-lead__form" id="seller-lead-form" action="https://formsubmit.co/tolmondh@hotmail.com" method="post">
+        <form class="calc-form seller-lead__form" id="seller-lead-form" action="https://script.google.com/macros/s/AKfycbwMZQHRwQjDvjwortrAmzHWgZ60mQFtTUF3VewxtNSL1bphZvVBPdjhceY2nVm_2T15/exec" method="post">
           <input type="hidden" name="_subject" value="New seller net sheet lead - npvenicemove.com">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
           <div class="seller-lead__honey" aria-hidden="true">
             <label for="seller-lead-honey">Leave this field empty</label>
             <input type="text" id="seller-lead-honey" name="_honey" value="" tabindex="-1" autocomplete="off">
@@ -494,9 +492,9 @@
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, 15000);
     try {
-      var response = await fetch("https://formsubmit.co/ajax/tolmondh@hotmail.com", {
+      var response = await fetch("https://script.google.com/macros/s/AKfycbwMZQHRwQjDvjwortrAmzHWgZ60mQFtTUF3VewxtNSL1bphZvVBPdjhceY2nVm_2T15/exec", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(data),
         signal: controller.signal
       });
