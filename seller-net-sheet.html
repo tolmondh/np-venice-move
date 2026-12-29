@@ -215,7 +215,7 @@
             <button type="submit" class="btn seller-lead__submit" id="seller-lead-submit">Get my exact net sheet</button>
           </div>
           <div class="seller-lead__error seller-lead__full" id="seller-lead-error" role="alert" hidden>
-            Sorry, your request could not be sent. Please call or text <a href="tel:+19412076517">941-207-6517</a> or <a href="mailto:tolmondh@hotmail.com?subject=Seller%20net%20sheet%20request">email Tolmond</a>.
+            Sorry, the form couldn't send just now. <a id="seller-lead-mailto" href="mailto:tolmondh@hotmail.com?subject=Seller%20net%20sheet%20request"><strong>Tap here to email your details to Tolmond</strong></a> (it's already filled in), or call or text <a href="tel:+19412076517">941-207-6517</a>.
           </div>
         </form>
         <p class="seller-lead__success" id="seller-lead-success" role="status" tabindex="-1" hidden>Thanks! Tolmond will follow up shortly with your exact net sheet. Questions now? Call or text <a href="tel:+19412076517">941-207-6517</a>.</p>
@@ -492,7 +492,7 @@
     button.disabled = true;
     button.textContent = "Sending…";
     var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, 20000);
+    var timer = setTimeout(function () { controller.abort(); }, 15000);
     try {
       var response = await fetch("https://formsubmit.co/ajax/tolmondh@hotmail.com", {
         method: "POST",
@@ -515,6 +515,16 @@
         }
       } catch (analyticsError) { /* Analytics should not affect the submission result. */ }
     } catch (err) {
+      try {
+        var labels = { name: "Name", phone: "Phone", email: "Email", property_address: "Property address", timeline: "Timeline" };
+        var lines = ["Hi Tolmond, please send me my exact net sheet.", ""];
+        Object.keys(data).forEach(function (k) {
+          if (k.charAt(0) === "_" || !data[k]) return;
+          lines.push((labels[k] || k.replace(/_/g, " ")) + ": " + data[k]);
+        });
+        document.getElementById("seller-lead-mailto").href = "mailto:tolmondh@hotmail.com?subject=" +
+          encodeURIComponent("Seller net sheet request - npvenicemove.com") + "&body=" + encodeURIComponent(lines.join("\n"));
+      } catch (mailtoError) { /* keep the plain mailto link */ }
       error.hidden = false;
     } finally {
       clearTimeout(timer);
