@@ -7,6 +7,58 @@
   <meta name="description" content="Estimate net proceeds on a North Port or Venice home sale: sale price, mortgage payoff, negotiable commission, seller concessions, prorated taxes, Florida deed stamps, and title premiums. Estimate only — not a guarantee.">
   <link rel="stylesheet" href="/styles.css">
   <link rel="canonical" href="https://npvenicemove.com/seller-net-sheet.html">
+  <style>
+    .seller-lead { position: relative; }
+    .seller-lead h2 { margin: 0 0 0.4rem; line-height: 1.3; }
+    .seller-lead__intro { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .seller-lead__form { margin: 1rem 0 0; }
+    .seller-lead [hidden] { display: none !important; }
+    .seller-lead__form .calc-field { min-width: 0; }
+    .seller-lead__form .calc-field input,
+    .seller-lead__form .calc-field select {
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid #b8cbbf;
+      border-radius: 0.4rem;
+      background: var(--card);
+      color: var(--ink);
+      width: 100%;
+      min-height: 2.75rem;
+    }
+    .seller-lead__honey {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .seller-lead__consent { margin: 0.25rem 0 0; font-size: 0.88rem; line-height: 1.45; }
+    .seller-lead__consent input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+    .seller-lead__privacy { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .seller-lead__submit {
+      font-family: inherit;
+      font-size: 1rem;
+      border: 0;
+      cursor: pointer;
+      min-height: 2.85rem;
+      width: 100%;
+    }
+    .seller-lead__submit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .seller-lead__submit:disabled { opacity: 0.65; cursor: wait; }
+    .seller-lead__error {
+      background: #fff4f2;
+      border: 1px solid #e3b6ae;
+      border-radius: 0.4rem;
+      padding: 0.75rem;
+      color: #8a1f1f;
+    }
+    .seller-lead__success { margin: 1rem 0 0; font-weight: 600; }
+    @media (min-width: 36rem) {
+      .seller-lead__form > .seller-lead__full { grid-column: 1 / -1; }
+      .seller-lead__submit { width: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -103,6 +155,72 @@
         <p class="net-hero__amount" id="net-amount">$0.00</p>
         <p class="net-hero__note" id="net-caption">Enter the sale details above. This is an estimate only, not a guarantee.</p>
       </div>
+
+      <section class="soft-box seller-lead" id="seller-lead" aria-labelledby="seller-lead-heading">
+        <h2 id="seller-lead-heading">Get my exact net sheet for my home (free, no obligation)</h2>
+        <p class="seller-lead__intro">Send your details and the calculator figures shown above to Tolmond. Required fields are marked with *.</p>
+        <form class="calc-form seller-lead__form" id="seller-lead-form" action="https://formsubmit.co/tolmondh@hotmail.com" method="post">
+          <input type="hidden" name="_subject" value="New seller net sheet lead - npvenicemove.com">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="seller-lead__honey" aria-hidden="true">
+            <label for="seller-lead-honey">Leave this field empty</label>
+            <input type="text" id="seller-lead-honey" name="_honey" value="" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" id="seller-calc-price" data-calc="price" name="Calculator: Sale price ($)" value="">
+          <input type="hidden" id="seller-calc-payoff" data-calc="payoff" name="Calculator: Mortgage payoff ($)" value="">
+          <input type="hidden" id="seller-calc-commissionPct" data-calc="commissionPct" name="Calculator: Seller-paid commission (%)" value="">
+          <input type="hidden" id="seller-calc-concessions" data-calc="concessions" name="Calculator: Seller concessions ($)" value="">
+          <input type="hidden" id="seller-calc-proratedTaxes" data-calc="proratedTaxes" name="Calculator: Prorated property taxes ($)" value="">
+          <input type="hidden" id="seller-calc-hoaOther" data-calc="hoaOther" name="Calculator: HOA / other seller costs ($)" value="">
+          <input type="hidden" id="seller-calc-ownerPays" data-calc="ownerPays" name="Calculator: Owner’s title policy paid by" value="">
+          <input type="hidden" id="seller-calc-deedStampsPay" data-calc="deedStampsPay" name="Calculator: Deed stamps paid by" value="">
+          <input type="hidden" id="seller-calc-titleServicesSeller" data-calc="titleServicesSeller" name="Calculator: Title / closing charges ($)" value="">
+          <input type="hidden" id="seller-calc-recSeller" data-calc="recSeller" name="Calculator: Seller recording ($)" value="">
+          <input type="hidden" id="seller-calc-reissue" data-calc="reissue" name="Calculator: Title reissue rates" value="">
+          <input type="hidden" id="seller-calc-net" name="Calculator: Estimated net proceeds" value="">
+
+          <div class="calc-field">
+            <label for="seller-lead-name">Name *</label>
+            <input type="text" id="seller-lead-name" name="name" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="calc-field">
+            <label for="seller-lead-phone">Phone *</label>
+            <input type="tel" id="seller-lead-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" required>
+          </div>
+          <div class="calc-field seller-lead__full">
+            <label for="seller-lead-email">Email (optional)</label>
+            <input type="email" id="seller-lead-email" name="email" autocomplete="email" inputmode="email" maxlength="254">
+          </div>
+          <div class="calc-field seller-lead__full">
+            <label for="seller-lead-address">Property address *</label>
+            <input type="text" id="seller-lead-address" name="property_address" autocomplete="street-address" maxlength="250" required>
+          </div>
+          <div class="calc-field seller-lead__full">
+            <label for="seller-lead-timeline">When are you thinking of selling? *</label>
+            <select id="seller-lead-timeline" name="timeline" required>
+              <option value="" selected disabled>Select a timeline</option>
+              <option value="0–3 months">0–3 months</option>
+              <option value="3–6 months">3–6 months</option>
+              <option value="6–12 months">6–12 months</option>
+              <option value="Just curious">Just curious</option>
+            </select>
+          </div>
+          <label class="calc-check seller-lead__full seller-lead__consent">
+            <input type="checkbox" id="seller-lead-consent" name="consent" value="Yes — I agree to be contacted by Tolmond Harrison, EXIT King Realty, by call or text at the number provided about my home. Consent is not a condition of any purchase. Msg &amp; data rates may apply." required>
+            <span>I agree to be contacted by Tolmond Harrison, EXIT King Realty, by call or text at the number provided about my home. Consent is not a condition of any purchase. Msg &amp; data rates may apply. *</span>
+          </label>
+          <p class="seller-lead__privacy seller-lead__full">Your information is only used to prepare your net sheet and follow up with you. It is never sold or shared.</p>
+          <div class="seller-lead__full">
+            <button type="submit" class="btn seller-lead__submit" id="seller-lead-submit">Get my exact net sheet</button>
+          </div>
+          <div class="seller-lead__error seller-lead__full" id="seller-lead-error" role="alert" hidden>
+            Sorry, your request could not be sent. Please call or text <a href="tel:+19412076517">941-207-6517</a> or <a href="mailto:tolmondh@hotmail.com?subject=Seller%20net%20sheet%20request">email Tolmond</a>.
+          </div>
+        </form>
+        <p class="seller-lead__success" id="seller-lead-success" role="status" tabindex="-1" hidden>Thanks! Tolmond will follow up shortly with your exact net sheet. Questions now? Call or text <a href="tel:+19412076517">941-207-6517</a>.</p>
+        <noscript><p class="seller-lead__privacy">If the form does not work, call or text <a href="tel:+19412076517">941-207-6517</a>.</p></noscript>
+      </section>
 
       <h2>How this estimate is built</h2>
       <table class="calc-results" id="net-table">
@@ -302,6 +420,109 @@
   form.addEventListener("change", calculate);
   document.getElementById("reissue").addEventListener("change", calculate);
   calculate();
+})();
+</script>
+<script>
+(function () {
+  var form = document.getElementById("seller-lead-form");
+  if (!form) return;
+  var button = document.getElementById("seller-lead-submit");
+  var error = document.getElementById("seller-lead-error");
+  var success = document.getElementById("seller-lead-success");
+  var calcInputs = document.getElementById("net-inputs");
+  var sending = false;
+  var sent = false;
+
+  function syncCalculator() {
+    var fields = form.querySelectorAll("[data-calc]");
+    for (var i = 0; i < fields.length; i++) {
+      var source = document.getElementById(fields[i].getAttribute("data-calc"));
+      if (!source) continue;
+      var value = source.value;
+      if (source.type === "checkbox") value = source.checked ? "Yes" : "No";
+      else if (source.tagName === "SELECT") value = source.options[source.selectedIndex].text;
+      fields[i].value = value === "" ? "Not entered" : value;
+    }
+    document.getElementById("seller-calc-net").value = document.getElementById("net-amount").textContent.trim();
+  }
+
+  calcInputs.addEventListener("input", syncCalculator);
+  calcInputs.addEventListener("change", syncCalculator);
+  document.getElementById("reissue").addEventListener("change", syncCalculator);
+  window.addEventListener("pageshow", syncCalculator);
+  syncCalculator();
+
+  function showSuccess() {
+    sent = true;
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+  }
+
+  var phone = document.getElementById("seller-lead-phone");
+  var name = document.getElementById("seller-lead-name");
+  var address = document.getElementById("seller-lead-address");
+  function validateText() {
+    [name, address].forEach(function (el) {
+      el.setCustomValidity(el.value && !el.value.trim() ? "Please fill in this field." : "");
+    });
+    var digits = phone.value.replace(/\D/g, "");
+    phone.setCustomValidity(phone.value && digits.length < 7 ? "Please enter a valid phone number." : "");
+  }
+  form.addEventListener("input", validateText);
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (sending || sent) return;
+    validateText();
+    if (!form.reportValidity()) return;
+    error.hidden = true;
+    if (document.getElementById("seller-lead-honey").value) {
+      showSuccess();
+      return;
+    }
+    syncCalculator();
+    var data = Object.fromEntries(new FormData(form).entries());
+    ["name", "phone", "property_address", "email"].forEach(function (key) {
+      data[key] = String(data[key] || "").trim();
+    });
+    if (!data.email) delete data.email;
+
+    sending = true;
+    button.disabled = true;
+    button.textContent = "Sending…";
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 20000);
+    try {
+      var response = await fetch("https://formsubmit.co/ajax/tolmondh@hotmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data),
+        signal: controller.signal
+      });
+      var result = await response.json();
+      if (!response.ok || !result || !(result.success === true || result.success === "true")) {
+        throw new Error("Submission failed");
+      }
+      showSuccess();
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({
+            path: "seller-net-sheet-lead-submit",
+            title: "Seller net sheet lead submit",
+            event: true
+          });
+        }
+      } catch (analyticsError) { /* Analytics should not affect the submission result. */ }
+    } catch (err) {
+      error.hidden = false;
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+      button.disabled = false;
+      button.textContent = "Get my exact net sheet";
+    }
+  });
 })();
 </script>
 <script data-goatcounter="https://npvenicemove.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
