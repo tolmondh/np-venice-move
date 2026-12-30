@@ -788,3 +788,64 @@ body:has(.sample-banner) .agent-cta .btn { background: var(--coral); }
 body:has(.sample-banner) .site-footer { background: var(--card); color: var(--ink); border-top: 1px solid var(--line); margin-top: 2rem; }
 body:has(.sample-banner) .site-footer__inner { color: var(--muted); max-width: 56rem; }
 body:has(.sample-banner) .site-footer a { color: var(--accent-2); }
+
+
+/* Agent strip: headshot beside Tolmond Harrison's name */
+.trust-strip__inner {
+  justify-content: center;
+  gap: 0.65rem 1.1rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+.trust-strip__agent {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-right: 0.35rem;
+}
+.trust-strip__agent picture { display: block; flex: none; line-height: 0; }
+.trust-strip img.trust-strip__photo {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  max-width: none;
+  margin: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--gold);
+}
+.trust-strip__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1.3;
+}
+.trust-strip__identity strong { font-size: 1rem; }
+.trust-strip__identity span { font-size: 0.86rem; }
+
+@media (max-width: 60rem) {
+  .trust-strip .trust-strip__dot { display: none; }
+}
+@media (max-width: 47.99rem) {
+  .trust-strip__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.45rem 0.8rem;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .trust-strip__agent { grid-column: 1 / -1; margin: 0 0 0.2rem; }
+  .trust-strip img.trust-strip__photo { width: 3.25rem; height: 3.25rem; }
+  .trust-strip__inner > span:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 60.01rem) {
+  .trust-strip__inner { justify-content: space-between; }
+  .trust-strip .trust-strip__dot { display: none; }
+}

@@ -29,3 +29,9 @@ Photos added for the December 2026 redesign. Both are from Wikimedia Commons and
 ## Existing guide header images
 
 The guide header stills in `assets/img/guides/` were already in the site before this redesign ("local stills", added earlier) and were not changed.
+
+## Homepage agent strip — Tolmond Harrison headshot
+
+- **Files:** `assets/img/site/tolmond-harrison-headshot.webp`, `tolmond-harrison-headshot.jpg`
+- **Source:** Tolmond Harrison's own headshot, added with his approval on December 30, 2026.
+- **Changes:** cropped to a square, resized to 192×192, and converted to WebP/JPEG.
